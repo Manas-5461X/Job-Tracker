@@ -1,0 +1,133 @@
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  text-align: center;
+}
+
+.kpi-val {
+  font-size: 26px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  .analytics-grid, .kpi-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .analytics-grid, .kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.breakdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.breakdown-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.breakdown-name {
+  font-size: 13px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.breakdown-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.progress-bar-bg {
+  height: 7px;
+  background: var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.progress-sm { height: 6px; }
+
+[data-theme="light"] .progress-bar-bg {
+  background: #ddd !important;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.8s ease;
+}
+
+.platform-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.platform-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.platform-rank {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--bg-surface3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.platform-info {
+  flex: 1;
+}
+
+.platform-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.platform-name {
+  font-size: 13px;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.platform-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
