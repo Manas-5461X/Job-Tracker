@@ -18,13 +18,8 @@ const NAV = [
 ];
 
 const Sidebar = () => {
-  const { applications, theme, toggleTheme, addDemoData, removeDemoData } = useApplications();
-  const [showAddModal, setShowAddModal] = useState(false);
-  const [showRemoveModal, setShowRemoveModal] = useState(false);
+  const { applications, theme, toggleTheme } = useApplications();
 
-  const demoCount      = applications.filter(a =>
-    ['TCS-SE-1','I-TA-2','W-SSE-3','HCL-LD-4','TM-CA-5','G-SEL-6','M-SDEII-7','A-SDEI-8','A-AD-9','C-FD-10'].includes(a.id)
-  ).length;
   const bookmarkCount  = applications.filter(a => a.bookmarked).length;
   const offerCount     = applications.filter(a => a.status === 'Offer').length;
   const interviewCount = applications.filter(a => a.status === 'Interviewing').length;
@@ -68,21 +63,10 @@ const Sidebar = () => {
 
       <div className="sidebar-footer">
         <div className="toggle-row">
-          <button onClick={toggleTheme} className="toggle-btn" title="Toggle Theme">
+          <button onClick={toggleTheme} className="toggle-btn" title="Toggle Theme" style={{ width: '100%' }}>
             {theme === 'dark'
               ? <><FiSun size={13} style={{ marginRight: 4 }} />Theme</>
               : <><FiMoon size={13} style={{ marginRight: 4 }} />Theme</>
-            }
-          </button>
-          <button
-            onClick={() => demoCount > 0 ? setShowRemoveModal(true) : setShowAddModal(true)}
-            className="toggle-btn"
-            title={demoCount > 0 ? 'Remove demo applications' : 'Add demo applications'}
-            style={{ color: demoCount > 0 ? 'var(--color-red)' : 'var(--accent-color)' }}
-          >
-            {demoCount > 0
-              ? <><FiRefreshCw size={13} style={{ marginRight: 4 }} />Demo: ON</>
-              : <><FiPlusCircle size={13} style={{ marginRight: 4 }} />Demo: OFF</>
             }
           </button>
         </div>
@@ -100,26 +84,6 @@ const Sidebar = () => {
         </div>
       </div>
 
-      <ConfirmModal
-        isOpen={showAddModal}
-        title="Add Demo Applications?"
-        message={`This will add the 10 preset demo jobs to your list (only the ones not already present). Great for showing off all features!`}
-        confirmLabel="Yes, Add Demo Data"
-        cancelLabel="Cancel"
-        onConfirm={() => { addDemoData(); setShowAddModal(false); }}
-        onCancel={() => setShowAddModal(false)}
-      />
-
-      <ConfirmModal
-        isOpen={showRemoveModal}
-        danger
-        title="Remove Demo Applications?"
-        message={`This will remove the ${demoCount} preset demo job${demoCount !== 1 ? 's' : ''} from your list. Any applications you added yourself will NOT be affected.`}
-        confirmLabel="Yes, Remove Demo Data"
-        cancelLabel="Cancel"
-        onConfirm={() => { removeDemoData(); setShowRemoveModal(false); }}
-        onCancel={() => setShowRemoveModal(false)}
-      />
     </aside>
   );
 };

@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useApplications } from '../hooks/useApplications';
 import JobCard from '../components/JobCard';
+import SearchBar from '../components/SearchBar';
+import Filters from '../components/Filters';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import './Applications.css';
@@ -26,6 +28,10 @@ const Applications = () => {
   const [filterPlatform, setFPlat] = useState("");
   const [filterLocation, setFLoc] = useState("");
   const [sortBy, setSort] = useState("date");
+
+  const handleSearch = useCallback((val) => {
+    setSearch(val);
+  }, []);
 
   const tabCount = (t) => t === "All" ? applications.length : applications.filter(a => a.status === t).length;
 
@@ -75,20 +81,15 @@ const Applications = () => {
       </div>
 
       <div className="filters-grid">
-         <input type="text" value={search} onChange={e => setSearch(e.target.value)} placeholder="🔍 Search company or role..."/>
-         <select value={filterPlatform} onChange={e => setFPlat(e.target.value)}>
-            <option value="">All Platforms</option>
-            {PLATFORMS.map(p => <option key={p} value={p}>{p}</option>)}
-         </select>
-         <select value={filterLocation} onChange={e => setFLoc(e.target.value)}>
-             <option value="">All Locations</option>
-             {LOCATIONS.map(l => <option key={l} value={l}>{l}</option>)}
-         </select>
-         <select value={sortBy} onChange={e => setSort(e.target.value)}>
-             <option value="date">Sort: Latest</option>
-             <option value="salary">Sort: Salary</option>
-             <option value="company">Sort: Company</option>
-         </select>
+         <SearchBar onSearch={handleSearch} />
+         <Filters 
+            filterPlatform={filterPlatform} 
+            setFPlat={setFPlat} 
+            filterLocation={filterLocation} 
+            setFLoc={setFLoc} 
+            sortBy={sortBy} 
+            setSort={setSort} 
+         />
       </div>
 
       <div className="results-count">
