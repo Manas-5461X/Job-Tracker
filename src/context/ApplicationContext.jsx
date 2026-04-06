@@ -16,6 +16,11 @@ export const ApplicationProvider = ({ children }) => {
   const [isInitialized, setIsInitialized] = useLocalStorage('job-app-initialized', false);
 
   useEffect(() => {
+    // Apply theme globally
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
     const initData = async () => {
       if (!isInitialized) {
         const data = await fetchMockApplications();

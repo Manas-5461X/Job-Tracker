@@ -1,10 +1,13 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiAlertTriangle, FiX } from 'react-icons/fi';
 import './ConfirmModal.css';
 
 const ConfirmModal = ({ isOpen, title, message, confirmLabel = 'Confirm', cancelLabel = 'Cancel', onConfirm, onCancel, danger = false }) => {
-  return (
+  const modalRoot = document.getElementById('modal-root');
+
+  const modalContent = (
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -40,6 +43,8 @@ const ConfirmModal = ({ isOpen, title, message, confirmLabel = 'Confirm', cancel
       )}
     </AnimatePresence>
   );
+
+  return modalRoot ? createPortal(modalContent, modalRoot) : null;
 };
 
 export default ConfirmModal;

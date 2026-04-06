@@ -7,11 +7,11 @@ const MonthlyBarChart = ({ applications }) => {
   const currentYear = new Date().getFullYear();
   const maxDataYear = Math.max(
     currentYear,
-    ...applications.map(a => new Date(a.appliedDate).getFullYear()).filter(y => !isNaN(y))
+    ...applications.map(a => new Date(a.appliedDate).getFullYear()).filter(y => !isNaN(y)) // spread years from data(spread operator), ignore invalid dates
   );
 
   const availableYears = [];
-  for (let y = maxDataYear; y >= 2005; y--) availableYears.push(y);
+  for (let y = maxDataYear; y >= 2000; y--) availableYears.push(y);
 
   const [selectedYear, setSelectedYear] = useState(currentYear);
   const [isOpen, setIsOpen] = useState(false);

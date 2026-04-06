@@ -16,10 +16,8 @@ import { ApplicationContext } from './context/ApplicationContext';
 import { useContext } from 'react';
 
 function AppContent() {
-  const { theme } = useContext(ApplicationContext);
-  
   return (
-    <div className="app-container" data-theme={theme}>
+    <div className="app-container">
       <Router>
         <Sidebar />
         <main className="main-content">
